@@ -1,13 +1,12 @@
 import { z } from "zod";
 import { registry } from "../openapi.ts";
 
-
 export const GetAnnouncementQuerySchema = registry.register(
   "GetAnnouncementQuery",
   z.object({
     page: z.coerce.number().int().min(1).optional(),
     sort: z.enum(["newest", "oldest"]).default("newest").optional(),
-    search: z.string().min(1).max(100).optional(),
+    search: z.string().max(100).optional(),
   }),
 );
 
@@ -23,7 +22,7 @@ export const AnnouncementSchema = registry.register(
   z.object({
     title: z.string().min(5).max(50),
     description: z.string().min(10),
-    price: z.coerce.number().multipleOf(0.01).positive(),
+    price: z.coerce.number().positive(),
     category: z.enum(["sale", "service", "job", "other"]),
   }),
 );
@@ -85,13 +84,14 @@ registry.registerPath({
   },
   responses: {
     201: { description: "Announcement created successfully" },
+    401: { description: "Authentication required" },
     422: { description: "Validation error" },
   },
 });
 
 registry.registerPath({
   method: "patch",
-  path: "/announcements/{id} ",
+  path: "/announcements/{id}",
   tags: ["Announcements"],
   summary: "Update an announcement by ID.",
   security: [{ bearerAuth: [] }],
@@ -107,6 +107,8 @@ registry.registerPath({
   },
   responses: {
     200: { description: "Announcement updated successfully" },
+    401: { description: "Authentication required" },
+    403: { description: "Access denied" },
     404: { description: "Announcement not found" },
     422: { description: "Validation error" },
   },
@@ -114,7 +116,7 @@ registry.registerPath({
 
 registry.registerPath({
   method: "delete",
-  path: "/announcements/{id} ",
+  path: "/announcements/{id}",
   tags: ["Announcements"],
   summary: "Delete an announcement by ID.",
   security: [{ bearerAuth: [] }],
@@ -123,6 +125,8 @@ registry.registerPath({
   },
   responses: {
     204: { description: "Announcement deleted successfully" },
+    401: { description: "Authentication required" },
+    403: { description: "Access denied" },
     404: { description: "Announcement not found" },
   },
 });

@@ -71,7 +71,7 @@ export const login = async (req: Request<{}, {}, LoginBody>, res: Response) => {
     throw createHttpError(401, "Invalid credentials");
   }
 
-  const tokens = await createTokens(user.id);
+  const tokens = await createTokens(user.id, { replaceExisting: true });
   setRefreshTokenCookie(res, tokens.refreshToken);
 
   res.status(200).json({
@@ -90,16 +90,14 @@ export const refresh = async (req: Request, res: Response) => {
   const refreshToken =
     req.cookies.refreshToken ||
     (req.body as { refreshToken?: string }).refreshToken;
-  
-  const { error } = verifyToken(refreshToken);
-  if (error) {
-    return res.status(401).json({
-      message: "refresh token invalid or expired",
-    });
-  }
 
   if (!refreshToken) {
     throw createHttpError(401, "Refresh token not provided");
+  }
+
+  const { data: payload, error } = verifyToken(refreshToken, "refresh");
+  if (error || !payload) {
+    throw createHttpError(401, "Invalid or expired refresh token");
   }
 
   const storedToken = await prisma.refreshToken.findUnique({
@@ -110,9 +108,13 @@ export const refresh = async (req: Request, res: Response) => {
     throw createHttpError(401, "Invalid refresh token");
   }
 
-  await prisma.refreshToken.delete({ where: { id: storedToken.id } });
+  if (Number(payload.sub) !== storedToken.userId) {
+    throw createHttpError(401, "Invalid refresh token");
+  }
 
-  const tokens = await createTokens(storedToken.userId);
+  const tokens = await createTokens(storedToken.userId, {
+    replaceExisting: true,
+  });
   setRefreshTokenCookie(res, tokens.refreshToken);
 
   res.status(200).json({
@@ -122,15 +124,9 @@ export const refresh = async (req: Request, res: Response) => {
 };
 
 export const logout = async (req: Request, res: Response) => {
-  const refreshToken =
-    req.cookies.refreshToken ||
-    (req.body as { refreshToken?: string }).refreshToken;
-
-  if (refreshToken) {
-    await prisma.refreshToken.deleteMany({
-      where: { token: refreshToken },
-    });
-  }
+  await prisma.refreshToken.deleteMany({
+    where: { userId: Number(req.user!.sub) },
+  });
 
   res.clearCookie("refreshToken", {
     httpOnly: true,
@@ -155,9 +151,9 @@ export const getMe = async (req: Request, res: Response) => {
   if (!user) {
     throw createHttpError(404, "User not found");
   }
-  
+
   res.json({
-    id: 1,
+    id: user.id,
     username: user.username,
     email: user.email,
     name: user.name,

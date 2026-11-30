@@ -1,11 +1,12 @@
-import jwt from "jsonwebtoken";
+import type { JwtPayload } from "jsonwebtoken";
 import createHttpError from "http-errors";
 import type { Request, Response, NextFunction } from "express";
+import { verifyToken } from "../services/auth.ts";
 
 declare global {
   namespace Express {
     interface Request {
-      user?: jwt.JwtPayload;
+      user?: JwtPayload;
     }
   }
 }
@@ -15,19 +16,20 @@ const authenticate = (
   res: Response,
   next: NextFunction,
 ) => {
-  const token = req.headers.authorization?.replace("Bearer ", "");
+  const authorization = req.headers.authorization;
+  const [scheme, token, extra] = authorization?.split(" ") ?? [];
 
-  if (!token) {
+  if (scheme !== "Bearer" || !token || extra) {
     throw createHttpError(401, "Authentication required");
   }
 
-  try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!);
-    req.user = decoded as jwt.JwtPayload;
-    next();
-  } catch (error) {
+  const { data, error } = verifyToken(token, "access");
+  if (error || !data) {
     throw createHttpError(401, "Invalid or expired token");
   }
+
+  req.user = data;
+  next();
 };
 
 export default authenticate;

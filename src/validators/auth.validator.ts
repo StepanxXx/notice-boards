@@ -6,12 +6,11 @@ export const RegisterSchema = registry.register(
   z.object({
     username: z
       .string()
-      .regex(/^[a-zA-Z0-9_]+$/)
       .min(3)
       .max(30),
     email: z.email(),
     password: z.string().min(6),
-    name: z.string().min(2).max(300),
+    name: z.string().min(2),
   }),
 );
 
@@ -95,8 +94,10 @@ registry.registerPath({
   path: "/auth/logout",
   tags: ["Auth"],
   summary: "Logout user",
+  security: [{ bearerAuth: [] }],
   responses: {
     204: { description: "Logged out successfully" },
+    401: { description: "Authentication required" },
   },
 });
 
@@ -105,7 +106,10 @@ registry.registerPath({
   path: "/auth/me",
   tags: ["Auth"],
   summary: "Return authenticated user data",
+  security: [{ bearerAuth: [] }],
   responses: {
     200: { description: "Authenticated user data" },
+    401: { description: "Authentication required" },
+    404: { description: "User not found" },
   },
 });

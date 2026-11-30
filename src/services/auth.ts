@@ -6,7 +6,10 @@ import {
   REFRESH_TOKEN_LIFETIME,
 } from "../constants/time.ts";
 
-export const createTokens = async (userId: number) => {
+export const createTokens = async (
+  userId: number,
+  { replaceExisting = false }: { replaceExisting?: boolean } = {},
+) => {
   const accessToken = jwt.sign(
     {
       sub: String(userId),
@@ -25,12 +28,14 @@ export const createTokens = async (userId: number) => {
     { expiresIn: REFRESH_TOKEN_LIFETIME / 1000 },
   );
 
-  await prisma.refreshToken.create({
-    data: {
-      userId,
-      token: refreshToken,
-    },
-  });
+  if (replaceExisting) {
+    await prisma.$transaction([
+      prisma.refreshToken.deleteMany({ where: { userId } }),
+      prisma.refreshToken.create({ data: { userId, token: refreshToken } }),
+    ]);
+  } else {
+    await prisma.refreshToken.create({ data: { userId, token: refreshToken } });
+  }
 
   return { accessToken, refreshToken };
 };
@@ -44,23 +49,29 @@ export const setRefreshTokenCookie = (res: Response, refreshToken: string) => {
   });
 };
 
-export const verifyToken = (token: string)=> {
-    try {
-        const payload = jwt.verify(token, process.env.JWT_SECRET!);
-        if (typeof payload === "string" || !payload.sub) {
-      throw new Error("Token payload must contain sub");
+export const verifyToken = (
+  token: string,
+  expectedType?: "access" | "refresh",
+) => {
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET!);
+    if (
+      typeof payload === "string" ||
+      !payload.sub ||
+      (expectedType && payload.type !== expectedType)
+    ) {
+      throw new Error("Invalid token payload");
     }
-        return {
-            data: payload,
-            error: null
-        }
-    }
-    catch(error) {
-        return {
-            error: error instanceof Error
+    return {
+      data: payload,
+      error: null,
+    };
+  } catch (error) {
+    return {
+      error: error instanceof Error
         ? error
-        : new Error("Invalid token"), 
-            data: null
-        }
-    }
-}
+        : new Error("Invalid token"),
+      data: null,
+    };
+  }
+};

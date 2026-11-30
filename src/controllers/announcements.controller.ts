@@ -76,7 +76,7 @@ export const getAnnouncement = async (
 };
 
 export const createAnnouncement = async (
-  req: Request<Announcement>,
+  req: Request<{}, {}, Announcement>,
   res: Response,
 ) => {
   const { title, description, price, category } = req.body;
@@ -111,7 +111,7 @@ export const updateAnnouncement = async (
   }
 
   if (announcement.userId !== Number(req.user!.sub)) {
-    throw createHttpError(403, "You can only edit your own announcement");
+    throw createHttpError(403, "Access denied");
   }
 
   const { title, description, price, category } = req.body;
@@ -125,9 +125,6 @@ export const updateAnnouncement = async (
       description,
       price,
       category,
-      user: {
-        connect: { id: Number(req.user!.sub) },
-      },
     },
     include: {
       user: { select: { id: true, username: true, email: true, name: true } },
@@ -152,7 +149,7 @@ export const deleteAnnouncement = async (
   }
 
   if (announcement.userId !== Number(req.user!.sub)) {
-    throw createHttpError(403, "You can only delete your own announcement");
+    throw createHttpError(403, "Access denied");
   }
 
   await prisma.announcement.delete({
