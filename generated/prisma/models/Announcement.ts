@@ -28,13 +28,13 @@ export type AggregateAnnouncement = {
 
 export type AnnouncementAvgAggregateOutputType = {
   id: number | null
-  price: runtime.Decimal | null
+  price: number | null
   userId: number | null
 }
 
 export type AnnouncementSumAggregateOutputType = {
   id: number | null
-  price: runtime.Decimal | null
+  price: number | null
   userId: number | null
 }
 
@@ -42,7 +42,7 @@ export type AnnouncementMinAggregateOutputType = {
   id: number | null
   title: string | null
   description: string | null
-  price: runtime.Decimal | null
+  price: number | null
   category: $Enums.Category | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -53,7 +53,7 @@ export type AnnouncementMaxAggregateOutputType = {
   id: number | null
   title: string | null
   description: string | null
-  price: runtime.Decimal | null
+  price: number | null
   category: $Enums.Category | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -209,7 +209,7 @@ export type AnnouncementGroupByOutputType = {
   id: number
   title: string
   description: string
-  price: runtime.Decimal
+  price: number
   category: $Enums.Category
   createdAt: Date
   updatedAt: Date
@@ -243,7 +243,7 @@ export type AnnouncementWhereInput = {
   id?: Prisma.IntFilter<"Announcement"> | number
   title?: Prisma.StringFilter<"Announcement"> | string
   description?: Prisma.StringFilter<"Announcement"> | string
-  price?: Prisma.DecimalFilter<"Announcement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.FloatFilter<"Announcement"> | number
   category?: Prisma.EnumCategoryFilter<"Announcement"> | $Enums.Category
   createdAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
@@ -270,7 +270,7 @@ export type AnnouncementWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.AnnouncementWhereInput | Prisma.AnnouncementWhereInput[]
   title?: Prisma.StringFilter<"Announcement"> | string
   description?: Prisma.StringFilter<"Announcement"> | string
-  price?: Prisma.DecimalFilter<"Announcement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.FloatFilter<"Announcement"> | number
   category?: Prisma.EnumCategoryFilter<"Announcement"> | $Enums.Category
   createdAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
@@ -301,7 +301,7 @@ export type AnnouncementScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Announcement"> | number
   title?: Prisma.StringWithAggregatesFilter<"Announcement"> | string
   description?: Prisma.StringWithAggregatesFilter<"Announcement"> | string
-  price?: Prisma.DecimalWithAggregatesFilter<"Announcement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.FloatWithAggregatesFilter<"Announcement"> | number
   category?: Prisma.EnumCategoryWithAggregatesFilter<"Announcement"> | $Enums.Category
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Announcement"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Announcement"> | Date | string
@@ -311,7 +311,7 @@ export type AnnouncementScalarWhereWithAggregatesInput = {
 export type AnnouncementCreateInput = {
   title: string
   description: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  price: number
   category: $Enums.Category
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -322,7 +322,7 @@ export type AnnouncementUncheckedCreateInput = {
   id?: number
   title: string
   description: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  price: number
   category: $Enums.Category
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -332,7 +332,7 @@ export type AnnouncementUncheckedCreateInput = {
 export type AnnouncementUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.EnumCategoryFieldUpdateOperationsInput | $Enums.Category
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -343,7 +343,7 @@ export type AnnouncementUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.EnumCategoryFieldUpdateOperationsInput | $Enums.Category
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -354,7 +354,7 @@ export type AnnouncementCreateManyInput = {
   id?: number
   title: string
   description: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  price: number
   category: $Enums.Category
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -364,7 +364,7 @@ export type AnnouncementCreateManyInput = {
 export type AnnouncementUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.EnumCategoryFieldUpdateOperationsInput | $Enums.Category
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -374,7 +374,7 @@ export type AnnouncementUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.EnumCategoryFieldUpdateOperationsInput | $Enums.Category
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -478,12 +478,12 @@ export type AnnouncementUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.AnnouncementScalarWhereInput | Prisma.AnnouncementScalarWhereInput[]
 }
 
-export type DecimalFieldUpdateOperationsInput = {
-  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+export type FloatFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type EnumCategoryFieldUpdateOperationsInput = {
@@ -493,7 +493,7 @@ export type EnumCategoryFieldUpdateOperationsInput = {
 export type AnnouncementCreateWithoutUserInput = {
   title: string
   description: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  price: number
   category: $Enums.Category
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -503,7 +503,7 @@ export type AnnouncementUncheckedCreateWithoutUserInput = {
   id?: number
   title: string
   description: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  price: number
   category: $Enums.Category
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -542,7 +542,7 @@ export type AnnouncementScalarWhereInput = {
   id?: Prisma.IntFilter<"Announcement"> | number
   title?: Prisma.StringFilter<"Announcement"> | string
   description?: Prisma.StringFilter<"Announcement"> | string
-  price?: Prisma.DecimalFilter<"Announcement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.FloatFilter<"Announcement"> | number
   category?: Prisma.EnumCategoryFilter<"Announcement"> | $Enums.Category
   createdAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
@@ -553,7 +553,7 @@ export type AnnouncementCreateManyUserInput = {
   id?: number
   title: string
   description: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  price: number
   category: $Enums.Category
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -562,7 +562,7 @@ export type AnnouncementCreateManyUserInput = {
 export type AnnouncementUpdateWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.EnumCategoryFieldUpdateOperationsInput | $Enums.Category
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -572,7 +572,7 @@ export type AnnouncementUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.EnumCategoryFieldUpdateOperationsInput | $Enums.Category
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -582,7 +582,7 @@ export type AnnouncementUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.EnumCategoryFieldUpdateOperationsInput | $Enums.Category
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -657,7 +657,7 @@ export type $AnnouncementPayload<ExtArgs extends runtime.Types.Extensions.Intern
     id: number
     title: string
     description: string
-    price: runtime.Decimal
+    price: number
     category: $Enums.Category
     createdAt: Date
     updatedAt: Date
@@ -1089,7 +1089,7 @@ export interface AnnouncementFieldRefs {
   readonly id: Prisma.FieldRef<"Announcement", 'Int'>
   readonly title: Prisma.FieldRef<"Announcement", 'String'>
   readonly description: Prisma.FieldRef<"Announcement", 'String'>
-  readonly price: Prisma.FieldRef<"Announcement", 'Decimal'>
+  readonly price: Prisma.FieldRef<"Announcement", 'Float'>
   readonly category: Prisma.FieldRef<"Announcement", 'Category'>
   readonly createdAt: Prisma.FieldRef<"Announcement", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Announcement", 'DateTime'>

@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Notice Boards API",
-    "description": "Postman collection for Notice Boards API with automatic token management",
+    "description": "Postman collection for Notice Boards API with automatic token management and announcements examples",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -18,6 +18,11 @@
     {
       "key": "refreshToken",
       "value": "",
+      "type": "string"
+    },
+    {
+      "key": "announcementId",
+      "value": "1",
       "type": "string"
     }
   ],
@@ -214,6 +219,336 @@
               "path": ["auth", "logout"]
             }
           }
+        }
+      ]
+    },
+    {
+      "name": "Announcements",
+      "item": [
+        {
+          "name": "Create (POST /announcements)",
+          "item": [
+            {
+              "name": "Create Announcement - Sale (MacBook)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (jsonData.id) {",
+                      "        pm.collectionVariables.set('announcementId', String(jsonData.id));",
+                      "        console.log('Saved announcementId:', jsonData.id);",
+                      "    }",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"MacBook Pro 14 M3\",\n  \"description\": \"У відмінному стані, повний комплект з коробкою та зарядкою.\",\n  \"price\": 65000.5,\n  \"category\": \"sale\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/announcements",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements"]
+                }
+              }
+            },
+            {
+              "name": "Create Announcement - Service (Tutor)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (jsonData.id) {",
+                      "        pm.collectionVariables.set('announcementId', String(jsonData.id));",
+                      "        console.log('Saved announcementId:', jsonData.id);",
+                      "    }",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Репетитор з англійської мови\",\n  \"description\": \"Індивідуальні заняття онлайн для дорослих та дітей, підготовка до IELTS.\",\n  \"price\": 450,\n  \"category\": \"service\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/announcements",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements"]
+                }
+              }
+            },
+            {
+              "name": "Create Announcement - Job (Node.js Dev)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (jsonData.id) {",
+                      "        pm.collectionVariables.set('announcementId', String(jsonData.id));",
+                      "        console.log('Saved announcementId:', jsonData.id);",
+                      "    }",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Junior Node.js Developer\",\n  \"description\": \"Шукаємо розробника зі знанням TypeScript, Express та Prisma на віддалену роботу.\",\n  \"price\": 35000,\n  \"category\": \"job\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/announcements",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All (GET /announcements)",
+          "item": [
+            {
+              "name": "Get All - Default (Page 1, Newest)",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/announcements",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements"]
+                }
+              }
+            },
+            {
+              "name": "Get All - Search & Sort Oldest",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/announcements?page=1&sort=oldest&search=MacBook",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "oldest"
+                    },
+                    {
+                      "key": "search",
+                      "value": "MacBook"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get All - Page 2",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/announcements?page=2&sort=newest",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "2"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "newest"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get By ID (GET /announcements/:id)",
+          "item": [
+            {
+              "name": "Get Announcement - By Saved ID ({{announcementId}})",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/announcements/{{announcementId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements", "{{announcementId}}"]
+                }
+              }
+            },
+            {
+              "name": "Get Announcement - Not Found (ID 999999)",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/announcements/999999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements", "999999"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update (PATCH /announcements/:id)",
+          "item": [
+            {
+              "name": "Update Announcement - Only Price",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"price\": 59999.99\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/announcements/{{announcementId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements", "{{announcementId}}"]
+                }
+              }
+            },
+            {
+              "name": "Update Announcement - Full Fields",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"MacBook Pro 14 M3 (Знижка!)\",\n  \"description\": \"Терміновий продаж, стан ідеальний, батарея 98%.\",\n  \"price\": 58000,\n  \"category\": \"sale\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/announcements/{{announcementId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements", "{{announcementId}}"]
+                }
+              }
+            },
+            {
+              "name": "Update Announcement - Empty Body (Validation Error 422)",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/announcements/{{announcementId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements", "{{announcementId}}"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete (DELETE /announcements/:id)",
+          "item": [
+            {
+              "name": "Delete Announcement - By Saved ID ({{announcementId}})",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/announcements/{{announcementId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements", "{{announcementId}}"]
+                }
+              }
+            },
+            {
+              "name": "Delete Announcement - Not Found (ID 999999)",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/announcements/999999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["announcements", "999999"]
+                }
+              }
+            }
+          ]
         }
       ]
     }
