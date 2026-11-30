@@ -56,8 +56,3 @@ export type RefreshToken = Prisma.RefreshTokenModel
  * 
  */
 export type Announcement = Prisma.AnnouncementModel
-/**
- * Model Category
- * 
- */
-export type Category = Prisma.CategoryModel
