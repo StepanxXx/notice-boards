@@ -1,5 +1,16 @@
 import { z } from "zod";
-import { registry } from "../openapi.ts";
+import {
+  AuthResponseSchema,
+  ErrorResponseSchema,
+  registry,
+  TokenPairResponseSchema,
+  UserResponseSchema,
+} from "../openapi.ts";
+
+const errorResponse = (description: string) => ({
+  description,
+  content: { "application/json": { schema: ErrorResponseSchema } },
+});
 
 export const RegisterSchema = registry.register(
   "Register",
@@ -46,9 +57,12 @@ registry.registerPath({
     },
   },
   responses: {
-    201: { description: "User registered successfully" },
-    409: { description: "Username or email already taken" },
-    422: { description: "Validation error" },
+    201: {
+      description: "User registered successfully",
+      content: { "application/json": { schema: AuthResponseSchema } },
+    },
+    409: errorResponse("Username or email already taken"),
+    422: errorResponse("Validation error"),
   },
 });
 
@@ -65,9 +79,12 @@ registry.registerPath({
     },
   },
   responses: {
-    200: { description: "Login successful" },
-    401: { description: "Invalid credentials" },
-    422: { description: "Validation error" },
+    200: {
+      description: "Login successful",
+      content: { "application/json": { schema: AuthResponseSchema } },
+    },
+    401: errorResponse("Invalid credentials"),
+    422: errorResponse("Validation error"),
   },
 });
 
@@ -84,8 +101,12 @@ registry.registerPath({
     },
   },
   responses: {
-    200: { description: "Tokens refreshed successfully" },
-    401: { description: "Invalid or expired refresh token" },
+    200: {
+      description: "Tokens refreshed successfully",
+      content: { "application/json": { schema: TokenPairResponseSchema } },
+    },
+    401: errorResponse("Invalid or expired refresh token"),
+    422: errorResponse("Validation error"),
   },
 });
 
@@ -97,7 +118,7 @@ registry.registerPath({
   security: [{ bearerAuth: [] }],
   responses: {
     204: { description: "Logged out successfully" },
-    401: { description: "Authentication required" },
+    401: errorResponse("Authentication required"),
   },
 });
 
@@ -108,8 +129,11 @@ registry.registerPath({
   summary: "Return authenticated user data",
   security: [{ bearerAuth: [] }],
   responses: {
-    200: { description: "Authenticated user data" },
-    401: { description: "Authentication required" },
-    404: { description: "User not found" },
+    200: {
+      description: "Authenticated user data",
+      content: { "application/json": { schema: UserResponseSchema } },
+    },
+    401: errorResponse("Authentication required"),
+    404: errorResponse("User not found"),
   },
 });

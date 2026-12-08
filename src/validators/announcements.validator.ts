@@ -1,5 +1,15 @@
 import { z } from "zod";
-import { registry } from "../openapi.ts";
+import {
+  AnnouncementListResponseSchema,
+  AnnouncementResponseSchema,
+  ErrorResponseSchema,
+  registry,
+} from "../openapi.ts";
+
+const errorResponse = (description: string) => ({
+  description,
+  content: { "application/json": { schema: ErrorResponseSchema } },
+});
 
 export const GetAnnouncementQuerySchema = registry.register(
   "GetAnnouncementQuery",
@@ -49,7 +59,13 @@ registry.registerPath({
     query: GetAnnouncementQuerySchema,
   },
   responses: {
-    200: { description: "List of announcements with pagination metadata" },
+    200: {
+      description: "List of announcements with pagination metadata",
+      content: {
+        "application/json": { schema: AnnouncementListResponseSchema },
+      },
+    },
+    400: errorResponse("Invalid query parameters"),
   },
 });
 
@@ -62,8 +78,12 @@ registry.registerPath({
     params: AnnouncementParamsSchema,
   },
   responses: {
-    200: { description: "Announcement retrieved successfully" },
-    404: { description: "Announcement not found" },
+    200: {
+      description: "Announcement retrieved successfully",
+      content: { "application/json": { schema: AnnouncementResponseSchema } },
+    },
+    400: errorResponse("Invalid announcement ID"),
+    404: errorResponse("Announcement not found"),
   },
 });
 
@@ -83,9 +103,12 @@ registry.registerPath({
     },
   },
   responses: {
-    201: { description: "Announcement created successfully" },
-    401: { description: "Authentication required" },
-    422: { description: "Validation error" },
+    201: {
+      description: "Announcement created successfully",
+      content: { "application/json": { schema: AnnouncementResponseSchema } },
+    },
+    401: errorResponse("Authentication required"),
+    422: errorResponse("Validation error"),
   },
 });
 
@@ -106,11 +129,15 @@ registry.registerPath({
     },
   },
   responses: {
-    200: { description: "Announcement updated successfully" },
-    401: { description: "Authentication required" },
-    403: { description: "Access denied" },
-    404: { description: "Announcement not found" },
-    422: { description: "Validation error" },
+    200: {
+      description: "Announcement updated successfully",
+      content: { "application/json": { schema: AnnouncementResponseSchema } },
+    },
+    400: errorResponse("Invalid announcement ID"),
+    401: errorResponse("Authentication required"),
+    403: errorResponse("Access denied"),
+    404: errorResponse("Announcement not found"),
+    422: errorResponse("Validation error"),
   },
 });
 
@@ -125,8 +152,9 @@ registry.registerPath({
   },
   responses: {
     204: { description: "Announcement deleted successfully" },
-    401: { description: "Authentication required" },
-    403: { description: "Access denied" },
-    404: { description: "Announcement not found" },
+    400: errorResponse("Invalid announcement ID"),
+    401: errorResponse("Authentication required"),
+    403: errorResponse("Access denied"),
+    404: errorResponse("Announcement not found"),
   },
 });

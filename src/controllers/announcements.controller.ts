@@ -9,6 +9,17 @@ import type {
   UpdateAnnouncement,
 } from "../validators/announcements.validator.ts";
 
+const announcementSelect = {
+  id: true,
+  title: true,
+  description: true,
+  price: true,
+  category: true,
+  createdAt: true,
+  updatedAt: true,
+  user: { select: { id: true, username: true, email: true, name: true } },
+} satisfies Prisma.AnnouncementSelect;
+
 export const getAllAnnouncements = async (
   req: Request,
   res: Response<any, { query: GetAnnouncementQuery }>,
@@ -38,9 +49,7 @@ export const getAllAnnouncements = async (
       skip,
       take,
       orderBy,
-      include: {
-        user: { select: { id: true, username: true, email: true, name: true } },
-      },
+      select: announcementSelect,
     }),
     prisma.announcement.count({ where }),
   ]);
@@ -65,9 +74,7 @@ export const getAnnouncement = async (
     where: {
       id,
     },
-    include: {
-      user: { select: { id: true, username: true, email: true, name: true } },
-    },
+    select: announcementSelect,
   });
   if (!announcement) {
     throw createHttpError(404, "Announcement not found");
@@ -90,9 +97,7 @@ export const createAnnouncement = async (
         connect: { id: Number(req.user!.sub) },
       },
     },
-    include: {
-      user: { select: { id: true, username: true, email: true, name: true } },
-    },
+    select: announcementSelect,
   });
   res.status(201).json(announcement);
 };
@@ -126,9 +131,7 @@ export const updateAnnouncement = async (
       price,
       category,
     },
-    include: {
-      user: { select: { id: true, username: true, email: true, name: true } },
-    },
+    select: announcementSelect,
   });
   res.status(200).json(updatedAnnouncement);
 };
